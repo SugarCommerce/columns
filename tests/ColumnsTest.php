@@ -256,11 +256,15 @@ final class ColumnsTest extends TestCase {
 
 		ob_start();
 
+		// The buffer is closed whatever happens; the markup is returned
+		// after it, not from finally (deprecated in PHP 8.5).
 		try {
 			$this->one( $config )->add_custom_column_styles();
 		} finally {
-			return (string) ob_get_clean();
+			$markup = (string) ob_get_clean();
 		}
+
+		return $markup;
 	}
 
 	/**

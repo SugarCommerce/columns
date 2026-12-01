@@ -66,7 +66,7 @@ class User extends ListFilters {
 		$this->render_filters();
 
 		// Add filter button
-		submit_button( __( 'Filter' ), '', 'filter_action', false );
+		submit_button( __( 'Filter', 'sugarcommerce' ), '', 'filter_action', false );
 
 		echo '</span>';
 	}

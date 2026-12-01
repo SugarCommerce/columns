@@ -86,6 +86,7 @@ class Comment extends Columns {
 	 * @return void
 	 */
 	public function render_column_content_wrapper( string $column_name, int $comment_id ): void {
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped as it is built: a value through esc_html(), a display callback's markup escaped by the callback, as core's own column hooks ask.
 		echo $this->render_column_content( '', $column_name, $comment_id );
 	}
 
