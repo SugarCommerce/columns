@@ -20,11 +20,11 @@ use SugarCommerce\Columns\Abstracts\RowActions;
 use WP_Post;
 
 /**
- * Class Post
- *
  * Manages custom row actions for posts in the WordPress admin.
  *
  * @package SugarCommerce\Columns
+ *
+ * @since 1.0.0
  */
 class Post extends RowActions {
 
@@ -41,6 +41,7 @@ class Post extends RowActions {
 	 * Registers WordPress hooks for adding custom post row actions.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function load_hooks(): void {
@@ -62,6 +63,7 @@ class Post extends RowActions {
 	 * @param WP_Post $post    The post object.
 	 *
 	 * @return array Updated array of actions.
+	 * @since 1.0.0
 	 */
 	public function register_actions_wrapper( array $actions, WP_Post $post ): array {
 		if ( $post->post_type !== $this->object_subtype ) {

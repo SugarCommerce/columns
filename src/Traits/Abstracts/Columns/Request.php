@@ -16,11 +16,11 @@ declare( strict_types=1 );
 namespace SugarCommerce\Columns\Traits\Abstracts\Columns;
 
 /**
- * Trait Request
- *
  * Request parameter handling utilities.
  *
  * @package SugarCommerce\Columns
+ *
+ * @since 1.0.0
  */
 trait Request {
 
@@ -30,6 +30,7 @@ trait Request {
 	 * Ensures the order value is either 'ASC' or 'DESC'. Defaults to 'ASC'.
 	 *
 	 * @return string The sanitized and uppercased order value.
+	 * @since 1.0.0
 	 */
 	protected function get_order(): string {
 		$order = isset( $_REQUEST['order'] ) ? sanitize_key( $_REQUEST['order'] ) : 'ASC';
@@ -46,6 +47,7 @@ trait Request {
 	 * Get the sanitized orderby value.
 	 *
 	 * @return string The sanitized orderby value.
+	 * @since 1.0.0
 	 */
 	protected function get_orderby(): string {
 		return isset( $_REQUEST['orderby'] ) ? sanitize_key( $_REQUEST['orderby'] ) : '';

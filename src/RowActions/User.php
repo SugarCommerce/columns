@@ -20,11 +20,11 @@ use SugarCommerce\Columns\Abstracts\RowActions;
 use WP_User;
 
 /**
- * Class User
- *
  * Manages custom row actions for users in the WordPress admin.
  *
  * @package SugarCommerce\Columns
+ *
+ * @since 1.0.0
  */
 class User extends RowActions {
 
@@ -41,6 +41,7 @@ class User extends RowActions {
 	 * Registers WordPress hooks for adding custom user row actions.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function load_hooks(): void {
@@ -55,6 +56,7 @@ class User extends RowActions {
 	 * @param WP_User $user    The user object.
 	 *
 	 * @return array Updated array of actions.
+	 * @since 1.0.0
 	 */
 	public function register_actions_wrapper( array $actions, WP_User $user ): array {
 		return $this->register_actions( $actions, $user, $user->ID );

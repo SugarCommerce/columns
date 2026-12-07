@@ -16,6 +16,8 @@ use SugarCommerce\Columns\Abstracts\BulkActions;
 
 /**
  * Custom bulk actions on a post type's list table.
+ *
+ * @since 1.0.0
  */
 class Post extends BulkActions {
 

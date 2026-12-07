@@ -25,6 +25,8 @@ use SugarCommerce\Columns\Support\Registrar;
  * An action is a link (`url`, given `?id=`, or `url_callback`) or, with
  * `ajax`, a call to its `callback` that does not leave the page. The third
  * argument takes core actions off the row.
+ *
+ * @since 1.0.0
  */
 final class RowActions {
 
@@ -36,6 +38,7 @@ final class RowActions {
 	 * @param string[]        $remove     Core action keys to take off.
 	 *
 	 * @return Post[]
+	 * @since 1.0.0
 	 */
 	public static function posts( string|array $post_types, array $actions, array $remove = [] ): array {
 		return Registrar::each( Post::class, $post_types, $actions, $remove );
@@ -48,6 +51,7 @@ final class RowActions {
 	 * @param string[] $remove  Core action keys to take off.
 	 *
 	 * @return User|null Null when the configuration was refused.
+	 * @since 1.0.0
 	 */
 	public static function users( array $actions, array $remove = [] ): ?User {
 		return Registrar::one( User::class, 'user', $actions, $remove );
@@ -61,6 +65,7 @@ final class RowActions {
 	 * @param string[]        $remove     Core action keys to take off.
 	 *
 	 * @return Taxonomy[]
+	 * @since 1.0.0
 	 */
 	public static function terms( string|array $taxonomies, array $actions, array $remove = [] ): array {
 		return Registrar::each( Taxonomy::class, $taxonomies, $actions, $remove );
@@ -73,6 +78,7 @@ final class RowActions {
 	 * @param string[] $remove  Core action keys to take off.
 	 *
 	 * @return Comment|null Null when the configuration was refused.
+	 * @since 1.0.0
 	 */
 	public static function comments( array $actions, array $remove = [] ): ?Comment {
 		return Registrar::one( Comment::class, 'comment', $actions, $remove );
@@ -85,6 +91,7 @@ final class RowActions {
 	 * @param string[] $remove  Core action keys to take off.
 	 *
 	 * @return Media|null Null when the configuration was refused.
+	 * @since 1.0.0
 	 */
 	public static function media( array $actions, array $remove = [] ): ?Media {
 		return Registrar::one( Media::class, 'attachment', $actions, $remove );
@@ -103,6 +110,7 @@ final class RowActions {
 	 * @param string $inactive_label The label when it is not.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function toggle_label( string $object_type, int $object_id, string $meta_key, string $active_label, string $inactive_label ): string {
 		return self::meta( $object_type, $object_id, $meta_key ) ? $active_label : $inactive_label;
@@ -119,6 +127,7 @@ final class RowActions {
 	 * @param string $meta_key    The flag.
 	 *
 	 * @return bool The new value.
+	 * @since 1.0.0
 	 */
 	public static function toggle_meta( string $object_type, int $object_id, string $meta_key ): bool {
 		$value = ! self::meta( $object_type, $object_id, $meta_key );
@@ -142,6 +151,7 @@ final class RowActions {
 	 * @param string $meta_key    The key.
 	 *
 	 * @return mixed False for a type it does not know.
+	 * @since 1.0.0
 	 */
 	private static function meta( string $object_type, int $object_id, string $meta_key ): mixed {
 		return match ( $object_type ) {

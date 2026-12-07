@@ -15,6 +15,16 @@ namespace SugarCommerce\Columns\Abstracts;
 
 use Exception;
 
+/**
+ * The base for a list table's filter dropdowns.
+ *
+ * A subclass names its object type in OBJECT_TYPE and attaches the hooks;
+ * this keeps every filter registered for a table, draws the dropdowns above
+ * it, and hands the chosen values to each filter's callback to narrow the
+ * query. Registrations for the same table merge.
+ *
+ * @since 1.0.0
+ */
 abstract class ListFilters {
 
 	/**
@@ -51,12 +61,15 @@ abstract class ListFilters {
 	protected static array $instances = [];
 
 	/**
-	 * ListFilters constructor.
+	 * Register filter dropdowns for one table, and attach its hooks the
+	 * first time.
 	 *
 	 * @param array  $filters        Filter configurations.
 	 * @param string $object_subtype Object subtype (e.g., 'post', 'page').
 	 *
 	 * @throws Exception If OBJECT_TYPE is not defined.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( array $filters, string $object_subtype ) {
 		if ( empty( static::OBJECT_TYPE ) ) {
@@ -101,6 +114,8 @@ abstract class ListFilters {
 	 *
 	 * @return void
 	 * @throws Exception If a filter key is invalid.
+	 *
+	 * @since 1.0.0
 	 */
 	public function add_filters( array $filters ): void {
 		$default_filter = [
@@ -133,6 +148,7 @@ abstract class ListFilters {
 	 * @param bool   $show_count Include term counts.
 	 *
 	 * @return array Options array.
+	 * @since 1.0.0
 	 */
 	protected function get_taxonomy_options( string $taxonomy, bool $hide_empty = true, bool $show_count = false ): array {
 		$terms = get_terms( [
@@ -167,6 +183,7 @@ abstract class ListFilters {
 	 * @param string $object_subtype Object subtype.
 	 *
 	 * @return array<string, mixed> Registered filters.
+	 * @since 1.0.0
 	 */
 	public static function get_filters( string $object_type, string $object_subtype ): array {
 		return self::$filters[ $object_type ][ $object_subtype ] ?? [];
@@ -184,6 +201,7 @@ abstract class ListFilters {
 	 * @param array $clauses  This request's clauses, ANDed together.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	protected static function merge_clauses( $existing, array $clauses ): array {
 		if ( count( $clauses ) > 1 ) {
@@ -205,6 +223,7 @@ abstract class ListFilters {
 	 * Load the necessary hooks for list filters.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	abstract public function load_hooks(): void;
 
@@ -212,6 +231,7 @@ abstract class ListFilters {
 	 * Render filter dropdowns.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function render_filters(): void {
 		$filters = self::get_filters( $this->object_type, $this->object_subtype );
@@ -251,6 +271,7 @@ abstract class ListFilters {
 	 * @param string $selected Selected value.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	protected function render_dropdown( string $key, array $filter, string $selected ): void {
 		printf(
@@ -289,6 +310,7 @@ abstract class ListFilters {
 	 * @param mixed $query The query object.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	abstract public function modify_query( $query ): void;
 }

@@ -16,6 +16,8 @@ use SugarCommerce\Columns\Abstracts\BulkActions;
 
 /**
  * Custom bulk actions on the comments list table.
+ *
+ * @since 1.0.0
  */
 class Comment extends BulkActions {
 

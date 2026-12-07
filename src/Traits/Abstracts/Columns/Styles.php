@@ -14,6 +14,8 @@ use SugarCommerce\Columns\Support\Image;
 /**
  * The widths and alignment a screen's custom columns ask for, as one
  * inline stylesheet.
+ *
+ * @since 1.0.0
  */
 trait Styles {
 
@@ -21,6 +23,7 @@ trait Styles {
 	 * Add custom column styles for width control.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function add_custom_column_styles(): void {
 		if ( ! $this->is_screen() ) {
@@ -94,6 +97,7 @@ trait Styles {
 	 * @param string $width The configured width.
 	 *
 	 * @return string The width, or an empty string if it is not one.
+	 * @since 1.0.0
 	 */
 	protected static function sanitize_width( string $width ): string {
 		$width = trim( $width );

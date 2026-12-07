@@ -25,11 +25,11 @@ use SugarCommerce\Columns\Traits\Abstracts\Columns\Request;
 use SugarCommerce\Columns\Traits\Abstracts\Columns\Styles;
 
 /**
- * Class Columns
- *
  * Base class for registering custom columns in WordPress.
  *
  * @package SugarCommerce\Columns
+ *
+ * @since 1.0.0
  */
 abstract class Columns {
 
@@ -96,13 +96,15 @@ abstract class Columns {
 	protected static array $removed = [];
 
 	/**
-	 * Columns constructor.
+	 * Register columns for one table, and attach its hooks the first time.
 	 *
 	 * @param array  $columns        Custom columns configuration.
 	 * @param string $object_subtype Object subtype (e.g., 'post', 'page', 'category').
 	 * @param array  $keys_to_remove Optional. Array of column keys to remove. Default empty array.
 	 *
 	 * @throws Exception If a column key is invalid or OBJECT_TYPE is not defined.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( array $columns, string $object_subtype, array $keys_to_remove = [] ) {
 		// Validate that child class defined OBJECT_TYPE
@@ -129,6 +131,7 @@ abstract class Columns {
 	 * @param string[] $keys Column keys to remove.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function set_keys_to_remove( array $keys ): void {
 		$current = self::$removed[ $this->object_type ][ $this->object_subtype ] ?? [];
@@ -143,6 +146,8 @@ abstract class Columns {
 	 *
 	 * @return void
 	 * @throws Exception If a column key is invalid.
+	 *
+	 * @since 1.0.0
 	 */
 	public function add_columns( array $columns ): void {
 		$default_column = [
@@ -177,6 +182,7 @@ abstract class Columns {
 	 * every registration.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	protected function add_column_filters(): void {
 		add_action( 'admin_head', [ $this, 'add_custom_column_styles' ] );
@@ -189,6 +195,7 @@ abstract class Columns {
 	 * @param string $object_subtype Object subtype.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	public static function get_columns( string $object_type, string $object_subtype ): array {
 		return self::$columns[ $object_type ][ $object_subtype ] ?? [];
@@ -208,6 +215,7 @@ abstract class Columns {
 	 * @param string|null $object_subtype Object subtype, or null for this one.
 	 *
 	 * @return array|null The column configuration if exists, null otherwise.
+	 * @since 1.0.0
 	 */
 	public function get_column_by_name( string $column_name, ?string $object_type = null, ?string $object_subtype = null ): ?array {
 		$columns = self::get_columns(
@@ -224,6 +232,7 @@ abstract class Columns {
 	 * @param array $columns Array of existing columns.
 	 *
 	 * @return array Updated array of columns with custom columns.
+	 * @since 1.0.0
 	 */
 	public function register_columns( array $columns ): array {
 		$custom_columns = self::get_columns( $this->object_type, $this->object_subtype );
@@ -250,6 +259,7 @@ abstract class Columns {
 	 * @param array $columns Array of existing columns.
 	 *
 	 * @return array The columns array with specified keys removed.
+	 * @since 1.0.0
 	 */
 	protected function remove_keys_from_columns( array $columns ): array {
 		foreach ( self::$removed[ $this->object_type ][ $this->object_subtype ] ?? [] as $key ) {
@@ -267,6 +277,7 @@ abstract class Columns {
 	 * @param array $columns Array of existing sortable columns.
 	 *
 	 * @return array Updated array of sortable columns with custom columns.
+	 * @since 1.0.0
 	 */
 	public function register_sortable_columns( array $columns ): array {
 		$custom_columns = self::get_columns( $this->object_type, $this->object_subtype );
@@ -290,6 +301,7 @@ abstract class Columns {
 	 * Check if we are on the correct screen for custom columns.
 	 *
 	 * @return bool True if on the correct screen, false otherwise.
+	 * @since 1.0.0
 	 */
 	abstract protected function is_screen(): bool;
 
@@ -305,6 +317,7 @@ abstract class Columns {
 	 * @param string     $meta_key  The key.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	abstract protected function get_meta( $object_id, string $meta_key );
 
@@ -316,6 +329,7 @@ abstract class Columns {
 	 * @param mixed  $object_id   The object ID.
 	 *
 	 * @return string The rendered column content.
+	 * @since 1.0.0
 	 */
 	abstract public function render_column_content( string $value, string $column_name, $object_id ): string;
 
@@ -325,6 +339,7 @@ abstract class Columns {
 	 * @param array $column The column configuration.
 	 *
 	 * @return bool True if permission is granted, false otherwise.
+	 * @since 1.0.0
 	 */
 	protected function check_column_permission( array $column ): bool {
 		if ( isset( $column['permission_callback'] ) && is_callable( $column['permission_callback'] ) ) {
@@ -340,6 +355,7 @@ abstract class Columns {
 	 * Registers WordPress hooks for adding, sorting, and displaying custom columns.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	abstract protected function load_hooks(): void;
 }

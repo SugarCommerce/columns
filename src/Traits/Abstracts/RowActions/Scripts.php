@@ -17,6 +17,8 @@ use SugarCommerce\Plugin\Build;
 /**
  * The script and stylesheet a screen with row actions loads, the settings
  * handed to the script, and the icons for each state.
+ *
+ * @since 1.0.0
  */
 trait Scripts {
 
@@ -24,6 +26,7 @@ trait Scripts {
 	 * Enqueue assets for AJAX actions.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function enqueue_assets(): void {
 		// Only enqueue once
@@ -78,6 +81,7 @@ trait Scripts {
 	 * What the script is told: where to post, what to say, what to draw.
 	 *
 	 * @return array{ajaxUrl: string, strings: array<string, string>, icons: array<string, string>}
+	 * @since 1.0.0
 	 */
 	public static function script_config(): array {
 		return [
@@ -118,6 +122,7 @@ trait Scripts {
 	 * @param array $args  `class` to add.
 	 *
 	 * @return string Markup, or '' when there is no icon to draw.
+	 * @since 1.0.0
 	 */
 	protected static function icon( $value, array $args = [] ): string {
 		$icons = self::icons();
@@ -158,6 +163,7 @@ trait Scripts {
 	 * @param string $css_class The class the stylesheet colours it by.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	protected static function state_icon( string $heroicon, string $dashicon, string $css_class ): string {
 		$value = null !== self::icons() ? 'heroicons-outline:' . $heroicon : $dashicon;
@@ -173,6 +179,7 @@ trait Scripts {
 	 * unprefixed copy.
 	 *
 	 * @return class-string|null
+	 * @since 1.0.0
 	 */
 	private static function icons(): ?string {
 		$icons = Build::sibling( __NAMESPACE__, 5, 'Fields\\Icons\\Icons' );

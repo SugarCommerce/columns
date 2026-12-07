@@ -16,6 +16,8 @@ use SugarCommerce\Columns\Abstracts\BulkActions;
 
 /**
  * Custom bulk actions on the media library list.
+ *
+ * @since 1.0.0
  */
 class Media extends BulkActions {
 

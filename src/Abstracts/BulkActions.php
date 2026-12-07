@@ -18,6 +18,16 @@ use SugarCommerce\Columns\Utils\Runtime;
 use Exception;
 use Throwable;
 
+/**
+ * The base for a list table's bulk actions.
+ *
+ * A subclass names its object type in OBJECT_TYPE. This keeps every action
+ * registered for a table, adds them to its Bulk actions menu, runs the
+ * chosen one's callback over the selected rows and reports how it went.
+ * One set of hooks serves every registration for the same table.
+ *
+ * @since 1.0.0
+ */
 abstract class BulkActions {
 
 	/**
@@ -59,12 +69,15 @@ abstract class BulkActions {
 	protected static array $hooked = [];
 
 	/**
-	 * BulkActions constructor.
+	 * Register bulk actions for one table, and attach its hooks the first
+	 * time.
 	 *
 	 * @param array  $actions        Bulk actions configuration.
 	 * @param string $object_subtype Object subtype (e.g., 'post', 'page', 'category').
 	 *
 	 * @throws Exception If OBJECT_TYPE is not defined.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( array $actions, string $object_subtype ) {
 		if ( empty( static::OBJECT_TYPE ) ) {
@@ -96,6 +109,8 @@ abstract class BulkActions {
 	 *
 	 * @return void
 	 * @throws Exception If an action key is invalid.
+	 *
+	 * @since 1.0.0
 	 */
 	public function add_actions( array $actions ): void {
 		$default_action = [
@@ -120,6 +135,7 @@ abstract class BulkActions {
 	 * @param string $object_subtype Object subtype.
 	 *
 	 * @return array<string, mixed> Registered actions.
+	 * @since 1.0.0
 	 */
 	public static function get_actions( string $object_type, string $object_subtype ): array {
 		return self::$actions[ $object_type ][ $object_subtype ] ?? [];
@@ -133,6 +149,7 @@ abstract class BulkActions {
 	 * that differs between the tables.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function load_hooks(): void {
 		$screen = Screen::id( $this->object_type, $this->object_subtype );
@@ -148,6 +165,7 @@ abstract class BulkActions {
 	 * @param array $bulk_actions Existing bulk actions.
 	 *
 	 * @return array Modified bulk actions.
+	 * @since 1.0.0
 	 */
 	public function register_bulk_actions( array $bulk_actions ): array {
 		$actions = self::get_actions( $this->object_type, $this->object_subtype );
@@ -176,6 +194,7 @@ abstract class BulkActions {
 	 * @param array  $object_ids  Selected object IDs.
 	 *
 	 * @return string Modified redirect URL.
+	 * @since 1.0.0
 	 */
 	public function handle_bulk_action( string $redirect_to, string $doaction, array $object_ids ): string {
 		$actions = self::get_actions( $this->object_type, $this->object_subtype );
@@ -247,6 +266,7 @@ abstract class BulkActions {
 	 * @param string $message What to say.
 	 *
 	 * @return string The token.
+	 * @since 1.0.0
 	 */
 	protected static function keep_message( string $message ): string {
 		$token = bin2hex( random_bytes( 8 ) );
@@ -262,6 +282,7 @@ abstract class BulkActions {
 	 * @param string $token The token.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	protected static function message_key( string $token ): string {
 		return Runtime::key( 'bulk_' . get_current_user_id() . '_' . sanitize_key( $token ) );
@@ -279,6 +300,7 @@ abstract class BulkActions {
 	 * @param string $name done, count, error or notice.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function arg( string $name ): string {
 		return Runtime::key( 'bulk_' . $name );
@@ -288,6 +310,7 @@ abstract class BulkActions {
 	 * Display admin notice after bulk action.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function display_admin_notice(): void {
 		if ( empty( $_GET[ self::arg( 'done' ) ] ) ) {

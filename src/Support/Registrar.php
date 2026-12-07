@@ -22,6 +22,8 @@ use Exception;
  * has no subtypes. A key that is not a string throws in the table class; it
  * is logged here and that table is skipped, so one bad array does not take
  * the admin screen down with it.
+ *
+ * @since 1.0.0
  */
 final class Registrar {
 
@@ -36,6 +38,7 @@ final class Registrar {
 	 * @param array|null      $remove   Core keys to take off, for the classes that take them.
 	 *
 	 * @return T[]
+	 * @since 1.0.0
 	 */
 	public static function each( string $table, string|array $subtypes, array $config, ?array $remove = null ): array {
 		$instances = [];
@@ -62,6 +65,7 @@ final class Registrar {
 	 * @param array|null      $remove  Core keys to take off, for the classes that take them.
 	 *
 	 * @return T|null Null when the configuration was refused.
+	 * @since 1.0.0
 	 */
 	public static function one( string $table, string $subtype, array $config, ?array $remove = null ): ?object {
 		try {

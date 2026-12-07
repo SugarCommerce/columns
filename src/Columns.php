@@ -29,6 +29,8 @@ use SugarCommerce\Columns\Tables\User;
  *
  * Register on `admin_init`: early enough that the list table has not asked
  * for its columns, late enough that post types and taxonomies exist.
+ *
+ * @since 1.0.0
  */
 final class Columns {
 
@@ -40,6 +42,7 @@ final class Columns {
 	 * @param string[]        $remove     Core column keys to take off.
 	 *
 	 * @return Post[]
+	 * @since 1.0.0
 	 */
 	public static function posts( string|array $post_types, array $columns, array $remove = [] ): array {
 		return Registrar::each( Post::class, $post_types, $columns, $remove );
@@ -52,6 +55,7 @@ final class Columns {
 	 * @param string[] $remove  Core column keys to take off.
 	 *
 	 * @return User|null Null when the configuration was refused.
+	 * @since 1.0.0
 	 */
 	public static function users( array $columns, array $remove = [] ): ?User {
 		return Registrar::one( User::class, 'user', $columns, $remove );
@@ -65,6 +69,7 @@ final class Columns {
 	 * @param string[]        $remove     Core column keys to take off.
 	 *
 	 * @return Taxonomy[]
+	 * @since 1.0.0
 	 */
 	public static function terms( string|array $taxonomies, array $columns, array $remove = [] ): array {
 		return Registrar::each( Taxonomy::class, $taxonomies, $columns, $remove );
@@ -77,6 +82,7 @@ final class Columns {
 	 * @param string[] $remove  Core column keys to take off.
 	 *
 	 * @return Comment|null Null when the configuration was refused.
+	 * @since 1.0.0
 	 */
 	public static function comments( array $columns, array $remove = [] ): ?Comment {
 		return Registrar::one( Comment::class, 'comment', $columns, $remove );
@@ -89,6 +95,7 @@ final class Columns {
 	 * @param string[] $remove  Core column keys to take off.
 	 *
 	 * @return Media|null Null when the configuration was refused.
+	 * @since 1.0.0
 	 */
 	public static function media( array $columns, array $remove = [] ): ?Media {
 		return Registrar::one( Media::class, 'attachment', $columns, $remove );

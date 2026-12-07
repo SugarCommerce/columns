@@ -14,6 +14,8 @@ use SugarCommerce\Columns\Utils\Runtime;
 /**
  * The link an action draws in a row: to a URL, or one the script runs
  * through the copy's REST route.
+ *
+ * @since 1.0.0
  */
 trait Links {
 
@@ -25,6 +27,7 @@ trait Links {
 	 * @param string $action_key The action's key.
 	 *
 	 * @return string The action link HTML.
+	 * @since 1.0.0
 	 */
 	protected function get_action_link( array $action, int $object_id, string $action_key = '' ): string {
 		// Use label_callback if provided, otherwise use static label
@@ -52,6 +55,7 @@ trait Links {
 	 *                           first of two identically configured actions.
 	 *
 	 * @return string The AJAX action link HTML.
+	 * @since 1.0.0
 	 */
 	protected function get_ajax_action_link( array $action, int $object_id, string $label, string $action_key = '' ): string {
 		if ( '' === $action_key ) {
@@ -90,6 +94,7 @@ trait Links {
 	 * @param string $label     The action label.
 	 *
 	 * @return string The URL action link HTML.
+	 * @since 1.0.0
 	 */
 	protected function get_url_action_link( array $action, int $object_id, string $label ): string {
 		if ( is_callable( $action['url_callback'] ) ) {

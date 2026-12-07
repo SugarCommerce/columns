@@ -20,11 +20,11 @@ use SugarCommerce\Columns\Abstracts\RowActions;
 use WP_Comment;
 
 /**
- * Class Comment
- *
  * Manages custom row actions for comments in the WordPress admin.
  *
  * @package SugarCommerce\Columns
+ *
+ * @since 1.0.0
  */
 class Comment extends RowActions {
 
@@ -41,6 +41,7 @@ class Comment extends RowActions {
 	 * Registers WordPress hooks for adding custom comment row actions.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function load_hooks(): void {
@@ -55,6 +56,7 @@ class Comment extends RowActions {
 	 * @param WP_Comment $comment The comment object.
 	 *
 	 * @return array Updated array of actions.
+	 * @since 1.0.0
 	 */
 	public function register_actions_wrapper( array $actions, WP_Comment $comment ): array {
 		return $this->register_actions( $actions, $comment, (int) $comment->comment_ID );

@@ -13,13 +13,13 @@ declare( strict_types=1 );
 namespace SugarCommerce\Columns\Support;
 
 /**
- * Class Image
- *
  * The one place that decides what a thumbnail in a list table looks like, so
  * a featured image on downloads, an avatar on users and a stored logo on a
  * term all line up with each other and with core's own avatar columns.
  *
  * @package SugarCommerce\Columns
+ *
+ * @since 1.0.0
  */
 final class Image {
 
@@ -41,6 +41,7 @@ final class Image {
 	 * @param int|string|array $size  Square pixels, a registered size, or [ w, h ].
 	 *
 	 * @return string Empty when there is nothing to show.
+	 * @since 1.0.0
 	 */
 	public static function render( $value, $size = self::DEFAULT_SIZE ): string {
 		if ( is_array( $value ) ) {
@@ -65,6 +66,7 @@ final class Image {
 	 * @param int|string|array $size          Square pixels, a registered size, or [ w, h ].
 	 *
 	 * @return string Empty when the attachment is gone.
+	 * @since 1.0.0
 	 */
 	public static function from_attachment( int $attachment_id, $size = self::DEFAULT_SIZE ): string {
 		if ( $attachment_id <= 0 ) {
@@ -90,6 +92,7 @@ final class Image {
 	 * @param int|string|array $size Square pixels, a registered size, or [ w, h ].
 	 *
 	 * @return string Empty when the URL is not one.
+	 * @since 1.0.0
 	 */
 	public static function from_url( string $url, $size = self::DEFAULT_SIZE ): string {
 		$url = esc_url( $url );
@@ -117,6 +120,7 @@ final class Image {
 	 * @param int|string|array $size Square pixels, a registered size, or [ w, h ].
 	 *
 	 * @return string|array
+	 * @since 1.0.0
 	 */
 	public static function size( $size ) {
 		if ( is_array( $size ) ) {
@@ -141,6 +145,7 @@ final class Image {
 	 * @param int|string|array $size Square pixels, a registered size, or [ w, h ].
 	 *
 	 * @return array{0: int, 1: int}
+	 * @since 1.0.0
 	 */
 	public static function pixels( $size ): array {
 		$normalised = self::size( $size );

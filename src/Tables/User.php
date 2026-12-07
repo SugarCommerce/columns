@@ -21,11 +21,11 @@ use SugarCommerce\Columns\Support\Screen;
 use SugarCommerce\Columns\Support\Image;
 
 /**
- * Class User
- *
  * Manages custom columns for users in the WordPress admin.
  *
  * @package SugarCommerce\Columns
+ *
+ * @since 1.0.0
  */
 class User extends Columns {
 
@@ -42,6 +42,7 @@ class User extends Columns {
 	 * Registers WordPress hooks for adding, sorting, and displaying custom user columns.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	protected function load_hooks(): void {
@@ -66,12 +67,19 @@ class User extends Columns {
 	 * @param string     $meta_key  The key.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	protected function get_meta( $object_id, string $meta_key ) {
 		return get_user_meta( (int) $object_id, $meta_key, true );
 	}
 
+	/**
+	 * Whether the screen being drawn is this table's.
+	 *
+	 * @return bool
+	 * @since 1.0.0
+	 */
 	#[\Override]
 	protected function is_screen(): bool {
 		return Screen::is( $this->object_type, $this->object_subtype );
@@ -85,6 +93,7 @@ class User extends Columns {
 	 * @param mixed  $user_id     The user ID.
 	 *
 	 * @return string The rendered column content.
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function render_column_content( string $value, string $column_name, $user_id ): string {
@@ -103,6 +112,7 @@ class User extends Columns {
 	 * @param \WP_User_Query $query The query instance.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function sort_items( $query ): void {
 		if ( ! is_admin() ) {
@@ -148,6 +158,7 @@ class User extends Columns {
 	 * @param int|string|array $size      Configured size.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	protected function render_default_image( $object_id, $size ): string {

@@ -15,6 +15,11 @@ namespace SugarCommerce\Columns\Filters;
 
 use SugarCommerce\Columns\Abstracts\ListFilters;
 
+/**
+ * Filter dropdowns on a post type's list table, narrowing its WP_Query.
+ *
+ * @since 1.0.0
+ */
 class Post extends ListFilters {
 
 	/**
@@ -26,6 +31,7 @@ class Post extends ListFilters {
 	 * Load the necessary hooks for post list filters.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function load_hooks(): void {
@@ -39,6 +45,7 @@ class Post extends ListFilters {
 	 * @param string $post_type Current post type.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function render_filters_for_post_type( string $post_type ): void {
 		if ( $post_type !== $this->object_subtype ) {
@@ -54,6 +61,7 @@ class Post extends ListFilters {
 	 * @param \WP_Query $query The query object.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function modify_query( $query ): void {

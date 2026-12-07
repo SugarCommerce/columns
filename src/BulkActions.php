@@ -25,6 +25,8 @@ use SugarCommerce\Columns\Support\Registrar;
  * The callback is handed the selected ids as integers. Return
  * `[ 'message' => …, 'success' => false ]` to say something, or anything
  * else for the default "N items processed." notice.
+ *
+ * @since 1.0.0
  */
 final class BulkActions {
 
@@ -35,6 +37,7 @@ final class BulkActions {
 	 * @param array           $actions    Action key => configuration.
 	 *
 	 * @return Post[]
+	 * @since 1.0.0
 	 */
 	public static function posts( string|array $post_types, array $actions ): array {
 		return Registrar::each( Post::class, $post_types, $actions );
@@ -46,6 +49,7 @@ final class BulkActions {
 	 * @param array $actions Action key => configuration.
 	 *
 	 * @return User|null Null when the configuration was refused.
+	 * @since 1.0.0
 	 */
 	public static function users( array $actions ): ?User {
 		return Registrar::one( User::class, 'user', $actions );
@@ -58,6 +62,7 @@ final class BulkActions {
 	 * @param array           $actions    Action key => configuration.
 	 *
 	 * @return Taxonomy[]
+	 * @since 1.0.0
 	 */
 	public static function terms( string|array $taxonomies, array $actions ): array {
 		return Registrar::each( Taxonomy::class, $taxonomies, $actions );
@@ -69,6 +74,7 @@ final class BulkActions {
 	 * @param array $actions Action key => configuration.
 	 *
 	 * @return Comment|null Null when the configuration was refused.
+	 * @since 1.0.0
 	 */
 	public static function comments( array $actions ): ?Comment {
 		return Registrar::one( Comment::class, 'comment', $actions );
@@ -80,6 +86,7 @@ final class BulkActions {
 	 * @param array $actions Action key => configuration.
 	 *
 	 * @return Media|null Null when the configuration was refused.
+	 * @since 1.0.0
 	 */
 	public static function media( array $actions ): ?Media {
 		return Registrar::one( Media::class, 'attachment', $actions );

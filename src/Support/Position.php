@@ -18,6 +18,8 @@ namespace SugarCommerce\Columns\Support;
  * Both take the same `position`: `after:title`, `before:email`, or nothing
  * for the end. It was two copies of the same few lines leaning on a whole
  * array library for two of its methods; it is one here.
+ *
+ * @since 1.0.0
  */
 final class Position {
 
@@ -38,6 +40,7 @@ final class Position {
 	 * @param mixed                    $value    The new entry.
 	 *
 	 * @return array<int|string, mixed>
+	 * @since 1.0.0
 	 */
 	public static function insert( array $items, string $position, string $key, mixed $value ): array {
 		if ( str_starts_with( $position, 'after:' ) ) {
@@ -64,6 +67,7 @@ final class Position {
 	 * @param string                   $reference The key to find.
 	 *
 	 * @return int|false
+	 * @since 1.0.0
 	 */
 	private static function find( array $items, string $reference ): int|false {
 		$reference = (string) (int) $reference === $reference ? (int) $reference : $reference;
@@ -84,6 +88,7 @@ final class Position {
 	 * @param mixed                    $value  The new entry.
 	 *
 	 * @return array<int|string, mixed>
+	 * @since 1.0.0
 	 */
 	private static function splice( array $items, int $offset, string $key, mixed $value ): array {
 		return array_slice( $items, 0, $offset, true ) + [ $key => $value ] + array_slice( $items, $offset, null, true );

@@ -16,6 +16,12 @@ namespace SugarCommerce\Columns\Filters;
 use SugarCommerce\Columns\Abstracts\ListFilters;
 use SugarCommerce\Columns\Support\QueryArgsAdapter;
 
+/**
+ * Filter dropdowns on the users list table, with a Filter button of their
+ * own, narrowing its query arguments.
+ *
+ * @since 1.0.0
+ */
 class User extends ListFilters {
 
 	/**
@@ -27,6 +33,7 @@ class User extends ListFilters {
 	 * Load the necessary hooks for user list filters.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function load_hooks(): void {
@@ -45,6 +52,7 @@ class User extends ListFilters {
 	 * Render filters and button for users.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function render_filters_and_button(): void {
 		// Prevent duplicate rendering (action fires twice: top and bottom of table)
@@ -77,6 +85,7 @@ class User extends ListFilters {
 	 * @param array $args Query arguments.
 	 *
 	 * @return array Modified query arguments.
+	 * @since 1.0.0
 	 */
 	public function modify_list_table_query( $args ): array {
 		$filters = self::get_filters( $this->object_type, $this->object_subtype );
@@ -140,6 +149,7 @@ class User extends ListFilters {
 	 * @param \WP_User_Query $query The query object.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function modify_query( $query ): void {

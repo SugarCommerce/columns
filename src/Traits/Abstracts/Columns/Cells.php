@@ -14,6 +14,8 @@ use SugarCommerce\Columns\Support\Image;
 /**
  * Drawing a custom column's cell: a callback's markup, a meta value, an
  * image, or the placeholder for nothing.
+ *
+ * @since 1.0.0
  */
 trait Cells {
 
@@ -29,6 +31,7 @@ trait Cells {
 	 * @param array<string, mixed> $column    The column's configuration.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	protected function render_custom_column_content( $object_id, array $column ): string {
 		$meta_key = (string) ( $column['meta_key'] ?? '' );
@@ -69,6 +72,7 @@ trait Cells {
 	 * @param array<string, mixed> $column    The column's configuration.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	protected function render_image_cell( $object_id, array $column ): string {
 		$meta_key = (string) ( $column['meta_key'] ?? '' );
@@ -94,6 +98,7 @@ trait Cells {
 	 * @param int|string|array $size      Configured size.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	protected function render_default_image( $object_id, $size ): string {
 		return '';
@@ -107,6 +112,7 @@ trait Cells {
 	 * in a list table reads as a column that failed to load.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	protected static function placeholder(): string {
 		return '<span aria-hidden="true">&#8212;</span><span class="screen-reader-text">'

@@ -20,11 +20,11 @@ use SugarCommerce\Columns\Abstracts\RowActions;
 use WP_Term;
 
 /**
- * Class Taxonomy
- *
  * Manages custom row actions for taxonomy terms in the WordPress admin.
  *
  * @package SugarCommerce\Columns
+ *
+ * @since 1.0.0
  */
 class Taxonomy extends RowActions {
 
@@ -41,6 +41,7 @@ class Taxonomy extends RowActions {
 	 * Registers WordPress hooks for adding custom term row actions.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function load_hooks(): void {
@@ -55,6 +56,7 @@ class Taxonomy extends RowActions {
 	 * @param WP_Term $term    The term object.
 	 *
 	 * @return array Updated array of actions.
+	 * @since 1.0.0
 	 */
 	public function register_actions_wrapper( array $actions, WP_Term $term ): array {
 		return $this->register_actions( $actions, $term, $term->term_id );

@@ -21,11 +21,11 @@ use SugarCommerce\Columns\Abstracts\RowActions;
 use WP_Post;
 
 /**
- * Class Media
- *
  * Manages custom row actions for media in the WordPress admin.
  *
  * @package SugarCommerce\Columns
+ *
+ * @since 1.0.0
  */
 class Media extends RowActions {
 
@@ -42,6 +42,7 @@ class Media extends RowActions {
 	 * Registers WordPress hooks for adding custom media row actions.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function load_hooks(): void {
@@ -56,6 +57,7 @@ class Media extends RowActions {
 	 * @param WP_Post $post    The attachment post object.
 	 *
 	 * @return array Updated array of actions.
+	 * @since 1.0.0
 	 */
 	public function register_actions_wrapper( array $actions, WP_Post $post ): array {
 		return $this->register_actions( $actions, $post, $post->ID );

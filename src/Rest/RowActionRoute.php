@@ -53,6 +53,7 @@ final class RowActionRoute {
 	 * The route, without the leading slash: what api-fetch's `path` takes.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function path(): string {
 		return Runtime::rest_namespace() . '/row-action';
@@ -62,6 +63,7 @@ final class RowActionRoute {
 	 * Hook the route, once.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function boot(): void {
 		if ( self::$booted ) {
@@ -77,6 +79,7 @@ final class RowActionRoute {
 	 * Register the route.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function register(): void {
 		register_rest_route(
@@ -122,6 +125,7 @@ final class RowActionRoute {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return bool|WP_Error
+	 * @since 1.0.0
 	 */
 	public static function permitted( WP_REST_Request $request ): bool|WP_Error {
 		$action = self::action( $request );
@@ -147,6 +151,7 @@ final class RowActionRoute {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public static function run( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$action = self::action( $request );
@@ -194,6 +199,7 @@ final class RowActionRoute {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	private static function action( WP_REST_Request $request ): ?array {
 		$actions = RowActions::get_actions(

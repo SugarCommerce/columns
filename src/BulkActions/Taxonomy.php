@@ -16,6 +16,8 @@ use SugarCommerce\Columns\Abstracts\BulkActions;
 
 /**
  * Custom bulk actions on a taxonomy's term list.
+ *
+ * @since 1.0.0
  */
 class Taxonomy extends BulkActions {
 

@@ -20,11 +20,11 @@ use SugarCommerce\Columns\Abstracts\Columns;
 use SugarCommerce\Columns\Support\Screen;
 
 /**
- * Class Taxonomy
- *
  * Manages custom columns for taxonomy terms in the WordPress admin.
  *
  * @package SugarCommerce\Columns
+ *
+ * @since 1.0.0
  */
 class Taxonomy extends Columns {
 
@@ -41,6 +41,7 @@ class Taxonomy extends Columns {
 	 * Registers WordPress hooks for adding, sorting, and displaying custom term columns.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	protected function load_hooks(): void {
@@ -65,12 +66,19 @@ class Taxonomy extends Columns {
 	 * @param string     $meta_key  The key.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	protected function get_meta( $object_id, string $meta_key ) {
 		return get_term_meta( (int) $object_id, $meta_key, true );
 	}
 
+	/**
+	 * Whether the screen being drawn is this table's.
+	 *
+	 * @return bool
+	 * @since 1.0.0
+	 */
 	#[\Override]
 	protected function is_screen(): bool {
 		return Screen::is( $this->object_type, $this->object_subtype );
@@ -84,6 +92,7 @@ class Taxonomy extends Columns {
 	 * @param mixed  $term_id     The term ID.
 	 *
 	 * @return string The rendered column content.
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function render_column_content( string $value, string $column_name, $term_id ): string {
@@ -102,6 +111,7 @@ class Taxonomy extends Columns {
 	 * @param array $taxonomies The taxonomies to check.
 	 *
 	 * @return bool True if it matches, false otherwise.
+	 * @since 1.0.0
 	 */
 	private function is_taxonomy( array $taxonomies ): bool {
 		return in_array( $this->object_subtype, $taxonomies, true );
@@ -115,6 +125,7 @@ class Taxonomy extends Columns {
 	 * @param array $args       Query arguments, including 'orderby' to specify the sorting column.
 	 *
 	 * @return array Modified SQL clauses with additional joins and orderby clauses.
+	 * @since 1.0.0
 	 */
 	public function terms_clauses( array $clauses = [], array $taxonomies = [], array $args = [] ): array {
 		global $wpdb;

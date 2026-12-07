@@ -24,11 +24,11 @@ use SugarCommerce\Columns\Traits\Abstracts\RowActions\Links;
 use SugarCommerce\Columns\Traits\Abstracts\RowActions\Scripts;
 
 /**
- * Class RowActions
- *
  * Base class for registering custom row actions in WordPress.
  *
  * @package SugarCommerce\Columns
+ *
+ * @since 1.0.0
  */
 abstract class RowActions {
 
@@ -103,13 +103,16 @@ abstract class RowActions {
 	protected static bool $assets_enqueued = false;
 
 	/**
-	 * RowActions constructor.
+	 * Register row actions for one table, and attach its hooks the first
+	 * time.
 	 *
 	 * @param array  $actions        Custom actions configuration.
 	 * @param string $object_subtype Object subtype (e.g., 'post', 'page', 'category').
 	 * @param array  $keys_to_remove Optional. Array of action keys to remove. Default empty array.
 	 *
 	 * @throws Exception If an action key is invalid or OBJECT_TYPE is not defined.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( array $actions, string $object_subtype, array $keys_to_remove = [] ) {
 		// Validate that child class defined OBJECT_TYPE
@@ -142,6 +145,7 @@ abstract class RowActions {
 	 * @param string[] $keys Action keys to remove.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function set_keys_to_remove( array $keys ): void {
 		$current = self::$removed[ $this->object_type ][ $this->object_subtype ] ?? [];
@@ -156,6 +160,8 @@ abstract class RowActions {
 	 *
 	 * @return void
 	 * @throws Exception If an action key is invalid.
+	 *
+	 * @since 1.0.0
 	 */
 	public function add_actions( array $actions ): void {
 		$default_action = [
@@ -190,6 +196,7 @@ abstract class RowActions {
 	 * @param string $object_subtype Object subtype.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	public static function get_actions( string $object_type, string $object_subtype ): array {
 		return self::$actions[ $object_type ][ $object_subtype ] ?? [];
@@ -203,6 +210,7 @@ abstract class RowActions {
 	 * @param string $object_subtype Object subtype.
 	 *
 	 * @return array|null The action configuration if exists, null otherwise.
+	 * @since 1.0.0
 	 */
 	public function get_action_by_name( string $action_name, string $object_type, string $object_subtype ): ?array {
 		$actions = self::get_actions( $object_type, $object_subtype );
@@ -218,6 +226,7 @@ abstract class RowActions {
 	 * @param int   $object_id The object ID.
 	 *
 	 * @return array Updated array of actions with custom actions.
+	 * @since 1.0.0
 	 */
 	public function register_actions( array $actions, $item, int $object_id ): array {
 		$custom_actions = self::get_actions( $this->object_type, $this->object_subtype );
@@ -242,6 +251,7 @@ abstract class RowActions {
 	 * @param array $actions Array of existing actions.
 	 *
 	 * @return array The actions array with specified keys removed.
+	 * @since 1.0.0
 	 */
 	protected function remove_keys_from_actions( array $actions ): array {
 		foreach ( self::$removed[ $this->object_type ][ $this->object_subtype ] ?? [] as $key ) {
@@ -260,6 +270,7 @@ abstract class RowActions {
 	 * @param int   $object_id The object ID.
 	 *
 	 * @return bool True if permission is granted, false otherwise.
+	 * @since 1.0.0
 	 */
 	protected function check_action_permission( array $action, int $object_id ): bool {
 		return self::permits( $action, $object_id );
@@ -273,6 +284,7 @@ abstract class RowActions {
 	 * @param int   $object_id The row.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function permits( array $action, int $object_id ): bool {
 		if ( ! current_user_can( (string) ( $action['capability'] ?? 'manage_options' ) ) ) {
@@ -292,6 +304,7 @@ abstract class RowActions {
 	 * Registers WordPress hooks for adding and handling custom row actions.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	abstract public function load_hooks(): void;
 }

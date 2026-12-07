@@ -27,6 +27,8 @@ namespace SugarCommerce\Columns\Support;
  * `edit-{post_type}` but the media list is `upload`, users is `users` but
  * comments is `edit-comments`. Verified against WP_Screen rather than
  * remembered, and the test says so.
+ *
+ * @since 1.0.0
  */
 final class Screen {
 
@@ -37,6 +39,7 @@ final class Screen {
 	 * @param string $object_subtype The post type or taxonomy, where there is one.
 	 *
 	 * @return string The screen id, or an empty string for an unknown type.
+	 * @since 1.0.0
 	 */
 	public static function id( string $object_type, string $object_subtype = '' ): string {
 		return match ( $object_type ) {
@@ -56,6 +59,7 @@ final class Screen {
 	 * @param string $object_subtype The post type or taxonomy, where there is one.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is( string $object_type, string $object_subtype = '' ): bool {
 		if ( ! function_exists( 'get_current_screen' ) ) {
@@ -89,6 +93,7 @@ final class Screen {
 	 * The object types this library knows about.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public static function types(): array {
 		return [ 'post', 'user', 'term', 'comment', 'media' ];
