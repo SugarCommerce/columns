@@ -385,7 +385,7 @@ npm run lint:js
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 * `sugarcommerce/plugin` (its `Assets` finds this package's `assets/` URL)
 
 ## License
