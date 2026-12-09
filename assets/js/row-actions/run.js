@@ -99,22 +99,47 @@ export function showNotice( doc, message, type, later ) {
 }
 
 /**
- * Run the action a link stands for.
+ * The question a link asks before its action runs: its `confirm` as the
+ * title, yes in the link's own words ("Resend", not "OK"), and red for a
+ * link that takes something away (core's `submitdelete`, or a `delete` or
+ * `trash` class).
+ *
+ * @param {Element} link    The `.row-action-ajax` link.
+ * @param {Object}  strings The copy's words (`cancel`, `go`).
+ * @return {Object} What to ask (the dialog's ask()).
+ */
+export function question( link, strings = {} ) {
+	const classes = link.classList;
+
+	return {
+		title: link.getAttribute( 'data-confirm' ) || '',
+		accept: link.textContent.trim() || strings.go || 'Go ahead',
+		cancel: strings.cancel || 'Cancel',
+		danger: [ 'submitdelete', 'delete', 'trash' ].some( ( name ) =>
+			classes.contains( name )
+		),
+	};
+}
+
+/**
+ * Run the action a link stands for: once its question, if it has one, is
+ * answered yes.
  *
  * @param {Element}  link             The `.row-action-ajax` link.
  * @param {Object}   options          Options.
  * @param {Object}   options.all      window.SugarCommerceColumns.
  * @param {Function} options.apiFetch api-fetch, or a fake.
- * @param {Function} options.confirm  window.confirm, or a fake.
+ * @param {Function} options.confirm  Asks the link's question: given the link and the copy's words, a promise of yes or no.
  * @param {Function} options.reload   Loads the page again.
  * @param {Function} options.later    setTimeout, or a fake.
  * @return {Promise<void>} Settles when it has answered.
  */
-export function run( link, { all, apiFetch, confirm, reload, later } ) {
-	const question = link.getAttribute( 'data-confirm' );
-
-	if ( question && ! confirm( question ) ) {
-		return Promise.resolve();
+export async function run( link, { all, apiFetch, confirm, reload, later } ) {
+	if (
+		link.getAttribute( 'data-confirm' ) &&
+		! ( await confirm( link, configFor( link, all ).strings || {} ) )
+	) {
+		return;
 	}
 
 	const config = configFor( link, all );

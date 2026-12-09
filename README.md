@@ -247,7 +247,7 @@ RowActions::posts( 'download', [
 | `label` / `label_callback` | `''` / `null` | The text, escaped; the callback is given the object id. |
 | `url` / `url_callback` | `''` / `null` | Where a link goes. `url` gets `?id=`; the callback is given the id. |
 | `ajax` + `callback` | `false` / `null` | Calls `callback( $object_id, $options )` through the copy's REST route without leaving the page. |
-| `confirm` | `''` | Asks first. |
+| `confirm` | `''` | Asks first, in the page: the question, with yes in the link's words, red for a `submitdelete`, `delete` or `trash` class. |
 | `capability` | `manage_options` | Needed to see it and to run it. |
 | `permission_callback` | `null` | Given the object id; false hides it for that row. |
 | `position` | `''` | `after:{action}` or `before:{action}`. |

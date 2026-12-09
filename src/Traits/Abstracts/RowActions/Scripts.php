@@ -63,6 +63,10 @@ trait Scripts {
 			return;
 		}
 
+		// The look of the question an action asks first: sugarcommerce/fields'
+		// dialog, built into the script, its stylesheet beside it.
+		Assets::enqueue_style( Runtime::handle( 'dialog' ), __FILE__, 'build/row-actions.css' );
+
 		// Keyed by handle, and the link names its handle: two plugins each
 		// bundling a prefixed copy load two copies of the script, and one
 		// shared object would leave whichever printed last owning both.
@@ -92,6 +96,8 @@ trait Scripts {
 				'processing' => __( 'Processing...', 'sugarcommerce' ),
 				'error'      => __( 'Error', 'sugarcommerce' ),
 				'success'    => __( 'Success', 'sugarcommerce' ),
+				'cancel'     => __( 'Cancel', 'sugarcommerce' ),
+				'go'         => __( 'Go ahead', 'sugarcommerce' ),
 			],
 
 			// Drawn here rather than in the script, so the states an

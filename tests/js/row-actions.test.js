@@ -5,9 +5,12 @@
 
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { ask } from '../../../fields/assets/js/dialog/ask.js';
+
 import {
 	configFor,
 	icons,
+	question,
 	requestFor,
 	run,
 	showNotice,
@@ -169,7 +172,7 @@ describe( 'a run', () => {
 		page( 'one-sugarcommerce-columns', 'Really?' );
 
 		const apiFetch = vi.fn();
-		const confirm = vi.fn( () => false );
+		const confirm = vi.fn( () => Promise.resolve( false ) );
 
 		await run( link, {
 			all: ALL,
@@ -179,8 +182,77 @@ describe( 'a run', () => {
 			later,
 		} );
 
-		expect( confirm ).toHaveBeenCalledWith( 'Really?' );
+		expect( confirm ).toHaveBeenCalledWith(
+			link,
+			ALL[ 'one-sugarcommerce-columns' ].strings || {}
+		);
 		expect( apiFetch ).not.toHaveBeenCalled();
+	} );
+
+	test( 'and runs on Yes', async () => {
+		page( 'one-sugarcommerce-columns', 'Really?' );
+
+		const apiFetch = vi.fn( () => Promise.resolve( { message: 'Done' } ) );
+
+		await run( link, {
+			all: ALL,
+			apiFetch,
+			confirm: () => Promise.resolve( true ),
+			reload: vi.fn(),
+			later,
+		} );
+
+		expect( apiFetch ).toHaveBeenCalledTimes( 1 );
+	} );
+} );
+
+describe( 'the question', () => {
+	test( "the action's words, the link's yes, red only for taking away", () => {
+		page( 'one-sugarcommerce-columns', 'Resend the receipt?' );
+
+		expect( question( link, { cancel: 'Not now' } ) ).toEqual( {
+			title: 'Resend the receipt?',
+			accept: 'Feature',
+			cancel: 'Not now',
+			danger: false,
+		} );
+
+		link.classList.add( 'submitdelete' );
+		expect( question( link ).danger ).toBe( true );
+		expect( question( link ).cancel ).toBe( 'Cancel' );
+	} );
+
+	test( 'asked in the page as the build asks it: No sends nothing, Yes sends', async () => {
+		page( 'one-sugarcommerce-columns', 'Resend the receipt?' );
+
+		const apiFetch = vi.fn( () => Promise.resolve( { message: 'Sent' } ) );
+		const options = {
+			all: ALL,
+			apiFetch,
+			confirm: ( asked, strings ) => ask( question( asked, strings ) ),
+			reload: vi.fn(),
+			later,
+		};
+		const dialog = () =>
+			document.querySelector( 'dialog.sugarcommerce-dialog' );
+
+		let running = run( link, options );
+
+		expect( dialog().querySelector( 'h2' ).textContent ).toBe(
+			'Resend the receipt?'
+		);
+		expect(
+			dialog().querySelector( '.sugarcommerce-dialog__accept' )
+				.textContent
+		).toBe( 'Feature' );
+		dialog().querySelector( '.sugarcommerce-dialog__cancel' ).click();
+		await running;
+		expect( apiFetch ).not.toHaveBeenCalled();
+
+		running = run( link, options );
+		dialog().querySelector( '.sugarcommerce-dialog__accept' ).click();
+		await running;
+		expect( apiFetch ).toHaveBeenCalledTimes( 1 );
 	} );
 } );
 

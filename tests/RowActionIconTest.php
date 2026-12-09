@@ -163,6 +163,12 @@ final class RowActionIconTest extends TestCase {
 
 		$this->assertArrayHasKey( Runtime::handle(), $GLOBALS['ra_scripts'] );
 		$this->assertArrayHasKey( Runtime::handle(), $GLOBALS['ra_inline'] );
+
+		// The question an AJAX action asks first is drawn by the dialog
+		// built into the script, whose look is the build's stylesheet.
+		$this->assertArrayHasKey( Runtime::handle( 'dialog' ), $GLOBALS['ra_styles'] );
+		$this->assertStringContainsString( '.sugarcommerce-dialog', (string) file_get_contents( dirname( __DIR__ ) . '/assets/build/row-actions.css' ) );
+		$this->assertSame( 'Cancel', RowActions::script_config()['strings']['cancel'] );
 	}
 
 	/**
