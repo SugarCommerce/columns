@@ -98,8 +98,11 @@ class Post extends Columns {
 	 * @since 1.0.0
 	 */
 	public function render_column_content_wrapper( string $column_name, int $post_id ): void {
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped as it is built: a value through esc_html(), a display callback's markup escaped by the callback, as core's own column hooks ask.
-		echo $this->render_column_content( '', $column_name, $post_id );
+		// A display_callback returns markup of its own, so the cell goes out
+		// through wp_kses_post(): links, badges, images and data attributes
+		// survive, script does not. A stored value is escaped already and
+		// passes through unchanged.
+		echo wp_kses_post( $this->render_column_content( '', $column_name, $post_id ) );
 	}
 
 	/**

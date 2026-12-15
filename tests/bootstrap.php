@@ -183,6 +183,21 @@ if ( ! function_exists( 'esc_html' ) ) {
 	}
 }
 
+/*
+ * Core's wp_kses_post() keeps a fixed list of post tags and attributes. The
+ * stub does the part the cell tests depend on: script and style go, along
+ * with on* handlers and javascript: URLs; everything else is kept, links,
+ * badges and data-* attributes included, as core keeps them.
+ */
+if ( ! function_exists( 'wp_kses_post' ) ) {
+	function wp_kses_post( $data ) {
+		$data = preg_replace( '#<(script|style)\b[^>]*>.*?</\1>#is', '', (string) $data );
+		$data = preg_replace( '#\s+on[a-z]+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i', '', $data );
+
+		return preg_replace( '#(href|src)\s*=\s*(["\'])\s*javascript:[^"\']*\2#i', '$1=$2$2', $data );
+	}
+}
+
 if ( ! function_exists( 'esc_attr' ) ) {
 	function esc_attr( $text ) {
 		return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );

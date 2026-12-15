@@ -96,7 +96,11 @@ error log, rather than taking the screen down.
 An empty value — nothing stored, an empty string, `false`, an empty array —
 shows a dash, with "None" for a screen reader. A stored `0` shows `0`.
 
-A display callback's markup is printed as it is: escape what you put in it.
+A display callback's markup in a post, comment or media table is printed
+through `wp_kses_post()`: links, badges, images and `data-*` attributes are
+kept, script and event handlers are not. User and term cells go back to
+WordPress's own filter, which prints them as they are. Escape what you put in
+a callback either way.
 
 ### Image columns
 
