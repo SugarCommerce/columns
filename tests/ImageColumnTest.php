@@ -303,6 +303,21 @@ final class ImageColumnTest extends TestCase {
 		);
 	}
 
+	/**
+	 * The media library's columns get their widths too: its screen is
+	 * `upload`, not the `edit` a post type's list is.
+	 */
+	public function test_a_media_columns_width_is_printed(): void {
+		$GLOBALS['rc_screen'] = (object) [ 'id' => 'upload', 'post_type' => 'attachment', 'base' => 'upload' ];
+
+		$columns = new Media( [ 'credit' => [ 'label' => 'Credit', 'width' => '90px' ] ], 'attachment' );
+
+		ob_start();
+		$columns->add_custom_column_styles();
+
+		$this->assertSame( '<style>.column-credit{width:90px}</style>', (string) ob_get_clean() );
+	}
+
 	public function test_a_plain_column_gets_no_image_rules(): void {
 		$GLOBALS['rc_screen'] = (object) [ 'post_type' => 'download', 'base' => 'edit' ];
 

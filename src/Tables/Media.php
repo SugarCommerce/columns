@@ -83,7 +83,8 @@ class Media extends Columns {
 	 */
 	#[\Override]
 	protected function is_screen(): bool {
-		return Screen::is( $this->object_type, $this->object_subtype );
+		// Not the object type, `post`, whose list is the `edit` screen.
+		return Screen::is( 'media' );
 	}
 
 	/**
