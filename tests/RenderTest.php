@@ -170,6 +170,20 @@ final class RenderTest extends TestCase {
 	}
 
 	/**
+	 * Another plugin's callback that returns nothing for a column it does
+	 * not know -- a common slip core forgives -- does not stop the list.
+	 *
+	 * On users and terms the cell is a filter's value, and theirs ran first.
+	 */
+	public function test_a_cell_another_plugin_left_as_nothing_is_survivable(): void {
+		$users = new User( [ 'score' => [ 'label' => 'Score', 'meta_key' => '_score' ] ], 'user' );
+		$terms = new Taxonomy( [ 'score' => [ 'label' => 'Score', 'meta_key' => '_score' ] ], 'category' );
+
+		$this->assertSame( '', $users->render_column_content( null, 'theirs', 3 ) );
+		$this->assertSame( '', $terms->render_column_content( null, 'theirs', 4 ) );
+	}
+
+	/**
 	 * Every table type reads its own kind of meta.
 	 *
 	 * The one thing that differed between the five copies, and so the one

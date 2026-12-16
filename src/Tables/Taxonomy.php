@@ -87,19 +87,20 @@ class Taxonomy extends Columns {
 	/**
 	 * Render the custom column content.
 	 *
-	 * @param string $value       The current value of the column.
-	 * @param string $column_name The name/key of the current column.
-	 * @param mixed  $term_id     The term ID.
+	 * @param ?string $value       The current value of the column: null when
+	 *                             another plugin's callback returned nothing.
+	 * @param string  $column_name The name/key of the current column.
+	 * @param mixed   $term_id     The term ID.
 	 *
 	 * @return string The rendered column content.
 	 * @since 1.0.0
 	 */
 	#[\Override]
-	public function render_column_content( string $value, string $column_name, $term_id ): string {
+	public function render_column_content( ?string $value, string $column_name, $term_id ): string {
 		$column = $this->get_column_by_name( $column_name, $this->object_type, $this->object_subtype );
 
 		if ( ! $column ) {
-			return $value;
+			return (string) $value;
 		}
 
 		return $this->render_custom_column_content( $term_id, $column );
