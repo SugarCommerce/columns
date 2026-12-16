@@ -90,7 +90,7 @@ class Post extends ListFilters {
 
 		foreach ( $filters as $key => $filter ) {
 			// Skip if filter not set or empty
-			if ( empty( $_GET[ $key ] ) ) {
+			if ( ! isset( $_GET[ $key ] ) || $_GET[ $key ] === '' ) {
 				continue;
 			}
 

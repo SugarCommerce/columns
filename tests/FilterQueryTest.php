@@ -120,6 +120,20 @@ final class FilterQueryTest extends TestCase {
 	}
 
 	/**
+	 * "No", stored as 0, is a choice: the dropdown shows it chosen, and the
+	 * list is filtered by it.
+	 */
+	public function test_a_post_filter_can_be_set_to_nought(): void {
+		$_GET  = [ 'state' => '0', 'genre' => '' ];
+		$query = self::query();
+
+		$this->post_filters()->modify_query( $query );
+
+		$this->assertSame( [ [ 'key' => 'state', 'value' => '0', 'compare' => '=' ] ], $query->vars['meta_query'] );
+		$this->assertArrayNotHasKey( 'tax_query', $query->vars );
+	}
+
+	/**
 	 * Another plugin's meta and tax queries survive, ANDed with ours.
 	 */
 	public function test_a_post_filter_keeps_another_plugins_queries(): void {
