@@ -241,6 +241,7 @@ abstract class BulkActions {
 			// so its words are shown only where core shows errors.
 			$redirect_to = add_query_arg(
 				[
+					self::arg( 'done' )   => $doaction,
 					self::arg( 'error' )  => '1',
 					self::arg( 'notice' ) => self::keep_message(
 						defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_DISPLAY' ) && WP_DEBUG_DISPLAY

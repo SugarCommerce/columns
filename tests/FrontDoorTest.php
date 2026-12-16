@@ -329,6 +329,32 @@ final class FrontDoorTest extends TestCase {
 	}
 
 	/**
+	 * An action that threw says so too: without its name in the address the
+	 * notice was never printed, and the list came back as if nothing had
+	 * been asked of it.
+	 */
+	public function test_a_bulk_action_that_threw_prints_an_error_notice(): void {
+		BulkActions::posts(
+			'post',
+			[
+				'touch' => [
+					'label'    => 'Touch',
+					'callback' => static fn() => throw new \RuntimeException( 'SELECT * FROM wp_secret' ),
+				],
+			]
+		);
+
+		$handler = $GLOBALS['rc_hooks']['handle_bulk_actions-edit-post'][0];
+
+		parse_str( (string) parse_url( $handler( 'https://example.test/', 'touch', [ 1 ] ), PHP_URL_QUERY ), $_GET );
+
+		$printed = $this->notices();
+
+		$this->assertStringStartsWith( '<div class="notice notice-error is-dismissible"><p>', $printed );
+		$this->assertStringContainsString( 'The action could not be completed.', $printed );
+	}
+
+	/**
 	 * Words in the address are never a notice: a link anyone could write
 	 * used to put its own sentence on the list.
 	 */
