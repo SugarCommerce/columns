@@ -128,6 +128,35 @@ final class SortTest extends TestCase {
 	}
 
 	/**
+	 * Two post types with a column of the same name each sort by their own.
+	 *
+	 * Both listen to every post list's query, and the first registered used
+	 * to answer for both: the other's list, sorted by a key its posts do not
+	 * have, came back empty.
+	 */
+	public function test_a_post_types_list_is_sorted_by_its_own_column(): void {
+		$column  = [ 'label' => 'Rank', 'sortable' => true ];
+		$tables  = [
+			new Post( [ 'rank' => $column + [ 'meta_key' => '_download_rank' ] ], 'download' ),
+			new Post( [ 'rank' => $column + [ 'meta_key' => '_page_rank' ] ], 'page' ),
+			new Post( [ 'rank' => $column + [ 'meta_key' => '_post_rank' ] ], 'post' ),
+		];
+		$sort_by = static function ( array $vars ) use ( $tables ): string {
+			$query = self::query( $vars + [ 'orderby' => 'rank' ] );
+
+			foreach ( $tables as $table ) {
+				$table->sort_items( $query );
+			}
+
+			return $query->query_vars['meta_key'];
+		};
+
+		$this->assertSame( '_download_rank', $sort_by( [ 'post_type' => 'download' ] ) );
+		$this->assertSame( '_page_rank', $sort_by( [ 'post_type' => 'page' ] ) );
+		$this->assertSame( '_post_rank', $sort_by( [] ), 'The posts list names no type.' );
+	}
+
+	/**
 	 * The same for terms, sorted through the query's SQL.
 	 */
 	public function test_a_term_column_the_user_may_not_see_does_not_sort(): void {

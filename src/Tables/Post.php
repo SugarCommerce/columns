@@ -139,6 +139,12 @@ class Post extends Columns {
 			return;
 		}
 
+		// Only this table's list: every post type's query comes through here,
+		// and two of them may have a column of the same name.
+		if ( ! in_array( $this->object_subtype, (array) ( $query->get( 'post_type' ) ?: 'post' ), true ) ) {
+			return;
+		}
+
 		$orderby = $query->get( 'orderby' );
 
 		// Ensure $orderby is a valid string before proceeding
