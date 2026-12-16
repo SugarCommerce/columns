@@ -142,8 +142,9 @@ class Taxonomy extends Columns {
 		// Get the column details using the column name
 		$column = $this->get_column_by_name( $orderby, $this->object_type, $this->object_subtype );
 
-		// Bail if column is not sortable or meta key is not set
-		if ( ! $column || empty( $column['meta_key'] ) || ! $column['sortable'] ) {
+		// Bail if column is not sortable, meta key is not set, or it is not
+		// drawn for this user: the order says what the column would
+		if ( ! $column || empty( $column['meta_key'] ) || ! $column['sortable'] || ! $this->check_column_permission( $column ) ) {
 			return $clauses;
 		}
 

@@ -129,8 +129,9 @@ class User extends Columns {
 
 		$column = $this->get_column_by_name( $orderby, $this->object_type, $this->object_subtype );
 
-		// Ensure the column exists and is sortable
-		if ( ! $column || ! $column['sortable'] ) {
+		// Ensure the column exists, is sortable, and is drawn for this
+		// user: the order says what the column would
+		if ( ! $column || ! $column['sortable'] || ! $this->check_column_permission( $column ) ) {
 			return;
 		}
 

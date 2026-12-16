@@ -88,7 +88,7 @@ error log, rather than taking the screen down.
 | `numeric` | `false` | Sorts as a number (`meta_value_num`; on terms `CAST … AS SIGNED`). |
 | `desc_first` | `false` | Sorts descending on the first click, as core's date column does. |
 | `sortby` | `''` | Sort by something the query already knows (`registered`, `title`) instead of the meta key. |
-| `permission_callback` | `null` | Whether the column shows. Without one it needs `manage_options`. |
+| `permission_callback` | `null` | Whether the column shows, and sorts. Without one it needs `manage_options`. |
 | `width` | `null` | A CSS length — `90px`, `12%`, `8rem`, `auto`. Anything else is ignored rather than printed into the stylesheet. |
 | `image` | `false` | Shows a thumbnail; see below. |
 | `image_size` | `32` | Square pixels, a registered size name, or `[ width, height ]`. |
