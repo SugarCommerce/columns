@@ -218,6 +218,10 @@ abstract class BulkActions {
 
 		$object_ids = array_map( 'intval', $object_ids );
 
+		// Core sends the user back to the address they came from, which holds
+		// the last action's answer when they run another from the same page.
+		$redirect_to = remove_query_arg( array_map( [ self::class, 'arg' ], [ 'notice', 'error', 'count', 'done' ] ), $redirect_to );
+
 		try {
 			// Execute callback
 			$result = call_user_func( $action['callback'], $object_ids );

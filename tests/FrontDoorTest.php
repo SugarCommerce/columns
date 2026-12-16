@@ -355,6 +355,32 @@ final class FrontDoorTest extends TestCase {
 	}
 
 	/**
+	 * An action run from a list still showing the last one's notice tells
+	 * of itself alone: core sends the user back to the address they came
+	 * from, and that still held the last action's error and message.
+	 */
+	public function test_a_bulk_action_does_not_repeat_the_last_ones_notice(): void {
+		BulkActions::posts(
+			'post',
+			[
+				'fails' => [
+					'label'    => 'Fails',
+					'callback' => static fn(): array => [ 'success' => false, 'message' => 'It broke.' ],
+				],
+				'works' => [ 'label' => 'Works', 'callback' => static fn() => null ],
+			]
+		);
+
+		$handler = $GLOBALS['rc_hooks']['handle_bulk_actions-edit-post'][0];
+		$failed  = $handler( 'https://example.test/?post_type=post', 'fails', [ 1 ] );
+
+		parse_str( (string) parse_url( $handler( $failed, 'works', [ 1, 2 ] ), PHP_URL_QUERY ), $_GET );
+
+		$this->assertSame( 'post', $_GET['post_type'] );
+		$this->assertSame( '<div class="notice notice-success is-dismissible"><p>2 items processed.</p></div>', $this->notices() );
+	}
+
+	/**
 	 * Words in the address are never a notice: a link anyone could write
 	 * used to put its own sentence on the list.
 	 */

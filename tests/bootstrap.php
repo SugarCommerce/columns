@@ -382,6 +382,17 @@ if ( ! function_exists( 'add_query_arg' ) ) {
 	}
 }
 
+if ( ! function_exists( 'remove_query_arg' ) ) {
+	function remove_query_arg( $key, $query = false ) {
+		$parts = explode( '?', (string) $query, 2 );
+		parse_str( $parts[1] ?? '', $existing );
+
+		$left = array_diff_key( $existing, array_flip( (array) $key ) );
+
+		return $parts[0] . ( array() === $left ? '' : '?' . http_build_query( $left ) );
+	}
+}
+
 if ( ! function_exists( 'selected' ) ) {
 	function selected( $selected, $current = true, $display = true ) {
 		$result = (string) $selected === (string) $current ? " selected='selected'" : '';
