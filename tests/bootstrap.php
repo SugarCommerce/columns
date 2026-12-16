@@ -72,6 +72,17 @@ if ( ! function_exists( 'wp_create_nonce' ) ) {
 	}
 }
 
+if ( ! function_exists( 'check_admin_referer' ) ) {
+	function check_admin_referer( $action = -1, $query_arg = '_wpnonce' ) {
+		if ( 'nonce:' . $action === ( $_REQUEST[ $query_arg ] ?? '' ) ) {
+			return 1;
+		}
+
+		// Core prints wp_nonce_ays() and stops.
+		throw new RuntimeException( 'The link you followed has expired.' );
+	}
+}
+
 /*
  * What SugarCommerce\Plugin\Assets calls is stubbed, down to the enqueue, which is where a
  * test reads what was asked for. The library's own root stands in for

@@ -127,4 +127,97 @@ final class BulkActionTest extends TestCase {
 
 		$this->assertIsString( $actions->handle_bulk_action( 'https://example.test/edit.php', 'x', [ 1 ] ) );
 	}
+
+	/**
+	 * A users action needs the nonce the list's own form carries.
+	 *
+	 * users.php is the one list core hands a plugin's action over from
+	 * without checking it (users.php:625), so a link on any page an
+	 * administrator opened ran the action on whoever the link named.
+	 */
+	public function test_a_users_action_is_refused_without_the_lists_nonce(): void {
+		$runs  = 0;
+		$users = $this->users_action( $runs );
+
+		$_REQUEST = [ 'action' => 'block', 'users' => [ '5' ] ];
+
+		try {
+			$users->handle_bulk_action( 'https://example.test/users.php', 'block', [ 5 ] );
+			$this->fail( 'A forged request should have been refused.' );
+		} catch ( \RuntimeException $refused ) {
+			$this->assertSame( 'The link you followed has expired.', $refused->getMessage() );
+		}
+
+		$this->assertSame( 0, $runs );
+
+		$_REQUEST['_wpnonce'] = wp_create_nonce( 'bulk-users' );
+
+		$users->handle_bulk_action( 'https://example.test/users.php', 'block', [ 5 ] );
+
+		$this->assertSame( 1, $runs );
+
+		// Somebody else's action is somebody else's to check.
+		unset( $_REQUEST['_wpnonce'] );
+
+		$this->assertSame( 'https://example.test/users.php', $users->handle_bulk_action( 'https://example.test/users.php', 'theirs', [ 5 ] ) );
+	}
+
+	/**
+	 * The nonce is still there when the action runs.
+	 *
+	 * Core sends the submitted form on to its own address without the nonce
+	 * first, whenever `_wp_http_referer` is in it. Not for one of ours.
+	 */
+	public function test_core_is_kept_from_dropping_the_nonce(): void {
+		$runs = 0;
+
+		$this->users_action( $runs );
+
+		$GLOBALS['rc_screen'] = (object) [ 'id' => 'users', 'base' => 'users' ];
+
+		$submit = static function ( string $action ): array {
+			$_GET     = [ 'action' => $action, 'users' => [ '5' ], '_wpnonce' => 'n', '_wp_http_referer' => '/wp-admin/users.php' ];
+			$_REQUEST = $_GET;
+
+			foreach ( $GLOBALS['rc_hooks']['load-users.php'] ?? [] as $callback ) {
+				$callback();
+			}
+
+			return $_GET;
+		};
+
+		$this->assertArrayNotHasKey( '_wp_http_referer', $submit( 'block' ) );
+		$this->assertSame( '/wp-admin/users.php', $_REQUEST['_wp_http_referer'], 'wp_get_referer() reads it here.' );
+		$this->assertArrayHasKey( '_wp_http_referer', $submit( 'theirs' ) );
+		$this->assertArrayHasKey( '_wp_http_referer', $submit( '-1' ) );
+	}
+
+	/**
+	 * One action on the users list, counting its runs.
+	 *
+	 * @param int $runs How many times it ran.
+	 *
+	 * @return \SugarCommerce\Columns\BulkActions\User
+	 */
+	private function users_action( int &$runs ): \SugarCommerce\Columns\BulkActions\User {
+		return new \SugarCommerce\Columns\BulkActions\User(
+			[
+				'block' => [
+					'label'    => 'Block',
+					'callback' => static function () use ( &$runs ): void {
+						++$runs;
+					},
+				],
+			],
+			'user'
+		);
+	}
+
+	/**
+	 * Leave no request behind.
+	 */
+	protected function tearDown(): void {
+		$_GET     = [];
+		$_REQUEST = [];
+	}
 }

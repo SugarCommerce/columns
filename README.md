@@ -359,6 +359,9 @@ npm run lint:js
 * Running an action you may not: the REST route asks the action's
   capability and its `permission_callback` for that row before the callback
   runs; core's REST nonce covers forgery.
+* Running a bulk action by a link: every list's form carries a nonce. Core
+  checks it before handing an action over, except on users, where this
+  library checks it.
 * Running something that is not an action: only an action registered with
   `ajax` on that table runs; anything else is refused before a callback.
 * Arguments of the wrong shape: the route's arguments are typed and matched
