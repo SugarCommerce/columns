@@ -1,4 +1,4 @@
-# SugarCommerce Columns
+# Columns
 
 Add columns, filters, bulk actions and row actions to WordPress's own list
 tables — posts, users, terms, comments and media.
