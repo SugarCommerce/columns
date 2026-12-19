@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/columns",
-  "description": "Columns, filters, bulk actions and row actions on WordPress's own list tables (posts, users, terms, comments and media), each declared as an array.",
+  "description": "Add columns, filters and actions to WordPress's own admin lists.",
   "homepage": "https://github.com/SugarCommerce/columns",
   "type": "library",
   "license": "GPL-2.0-or-later",
