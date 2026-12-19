@@ -48,21 +48,28 @@
     },
     {
       "type": "path",
-      "url": "../security",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
-      "url": "../dates",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
       "url": "../text",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../encryption",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../media",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../support",
       "options": {
         "symlink": false
       }
