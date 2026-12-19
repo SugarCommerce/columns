@@ -170,6 +170,23 @@ final class ColumnsTest extends TestCase {
 	}
 
 	/**
+	 * A table class can ask for another capability in place of manage_options.
+	 */
+	public function test_a_table_class_can_name_its_own_capability(): void {
+		$table = new class( [ 'sales' => [ 'label' => 'Sales' ] ], 'shop_item' ) extends Post {
+			protected const string CAPABILITY = 'manage_shop';
+		};
+
+		$GLOBALS['rc_caps'] = [ 'manage_options' ];
+
+		$this->assertArrayNotHasKey( 'sales', $table->register_columns( [] ) );
+
+		$GLOBALS['rc_caps'] = [ 'manage_shop' ];
+
+		$this->assertArrayHasKey( 'sales', $table->register_columns( [] ) );
+	}
+
+	/**
 	 * A sortable column is declared to core in core's own shape.
 	 *
 	 * `[ $orderby, $desc_first ]`, where the second element decides whether

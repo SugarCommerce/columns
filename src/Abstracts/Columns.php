@@ -48,6 +48,16 @@ abstract class Columns {
 	protected const string OBJECT_TYPE = '';
 
 	/**
+	 * What a user needs to see a column that has no permission_callback.
+	 *
+	 * A table class names another when its screen is for someone else, such
+	 * as a shop manager who is not a site administrator.
+	 *
+	 * @var string
+	 */
+	protected const string CAPABILITY = 'manage_options';
+
+	/**
 	 * Array of custom column configurations.
 	 *
 	 * @var array
@@ -308,10 +318,8 @@ abstract class Columns {
 	/**
 	 * One meta value for an object of this type.
 	 *
-	 * The only thing that differs between a post column and a term column
-	 * once the configuration has been read — which is why the rendering
-	 * below is here and not copied into each table class, as it was, five
-	 * times, identically.
+	 * The only part of drawing a cell that differs from table to table, so
+	 * each table class supplies it and the base class draws the rest.
 	 *
 	 * @param int|string $object_id The object.
 	 * @param string     $meta_key  The key.
@@ -336,6 +344,9 @@ abstract class Columns {
 	/**
 	 * Check column permission.
 	 *
+	 * The column's own permission_callback when it has one, and the table's
+	 * CAPABILITY when it does not.
+	 *
 	 * @param array $column The column configuration.
 	 *
 	 * @return bool True if permission is granted, false otherwise.
@@ -343,10 +354,10 @@ abstract class Columns {
 	 */
 	protected function check_column_permission( array $column ): bool {
 		if ( isset( $column['permission_callback'] ) && is_callable( $column['permission_callback'] ) ) {
-			return call_user_func( $column['permission_callback'] );
+			return (bool) call_user_func( $column['permission_callback'] );
 		}
 
-		return current_user_can( 'manage_options' );
+		return current_user_can( static::CAPABILITY );
 	}
 
 	/**

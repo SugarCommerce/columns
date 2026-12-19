@@ -46,7 +46,7 @@ class Post extends Columns {
 	 */
 	#[\Override]
 	protected function load_hooks(): void {
-		add_filter( "manage_{$this->object_subtype}_posts_columns", [ $this, 'register_columns' ] );
+		add_filter( $this->columns_hook(), [ $this, 'register_columns' ] );
 		add_filter( "manage_edit-{$this->object_subtype}_sortable_columns", [ $this, 'register_sortable_columns' ] );
 		add_action( "manage_{$this->object_subtype}_posts_custom_column", [
 			$this,
@@ -56,17 +56,23 @@ class Post extends Columns {
 	}
 
 	/**
-	 * Check if we are on the correct screen for custom columns.
+	 * The filter the list's column headers are read through.
 	 *
-	 * @return bool True if on the post edit screen, false otherwise.
+	 * Core's own for the post type. A plugin that rebuilds the headers for
+	 * its post type has a filter of its own, and a table class for that post
+	 * type names it here.
+	 *
+	 * @return string
+	 * @since 1.0.0
 	 */
+	protected function columns_hook(): string {
+		return "manage_{$this->object_subtype}_posts_columns";
+	}
+
 	/**
-	 * One meta value for this object type.
+	 * One meta value for a post.
 	 *
-	 * The only thing that differed between the five copies of the renderer
-	 * this replaced.
-	 *
-	 * @param int|string $object_id The object.
+	 * @param int|string $object_id The post.
 	 * @param string     $meta_key  The key.
 	 *
 	 * @return mixed
@@ -78,7 +84,7 @@ class Post extends Columns {
 	}
 
 	/**
-	 * Whether the screen being drawn is this table's.
+	 * Whether the screen being drawn is this post type's list.
 	 *
 	 * @return bool
 	 * @since 1.0.0

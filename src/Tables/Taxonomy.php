@@ -52,17 +52,9 @@ class Taxonomy extends Columns {
 	}
 
 	/**
-	 * Check if we are on the correct screen for custom columns.
+	 * One meta value for a term.
 	 *
-	 * @return bool True if on the taxonomy edit screen, false otherwise.
-	 */
-	/**
-	 * One meta value for this object type.
-	 *
-	 * The only thing that differed between the five copies of the renderer
-	 * this replaced.
-	 *
-	 * @param int|string $object_id The object.
+	 * @param int|string $object_id The term.
 	 * @param string     $meta_key  The key.
 	 *
 	 * @return mixed
