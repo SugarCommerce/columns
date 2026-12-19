@@ -25,7 +25,7 @@ use ReflectionMethod;
  *
  * That is not hypothetical. get_column_by_name() required the object type and
  * subtype even though the instance already knew both, and ten call sites in
- * edd-registrars passed only the type. Every EDD table -- orders, customers,
+ * sugarcommerce/edd passed only the type. Every EDD table -- orders, customers,
  * discounts, downloads, licences, subscriptions, commissions -- fatalled the
  * moment one of its cells drew, and it was reported from a live site.
  */
@@ -189,7 +189,7 @@ final class CallArityTest extends TestCase {
 	 * The instance knows its own types, so nobody should have to pass them.
 	 *
 	 * Pinning the shape rather than only the arity: making these required
-	 * again is what broke edd-registrars, and it would break it silently --
+	 * again is what broke sugarcommerce/edd, and it would break it silently --
 	 * this package's own tests all passed while every consumer fatalled.
 	 */
 	public function test_get_column_by_name_can_be_called_with_just_a_name(): void {

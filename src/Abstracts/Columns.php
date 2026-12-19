@@ -207,7 +207,7 @@ abstract class Columns {
 	 * Both types default to the ones this instance was built for, which is
 	 * what every caller wants and what every caller was passing by hand.
 	 * Requiring them was an argument count waiting to go wrong: ten call
-	 * sites in edd-registrars passed the object type and stopped, and each
+	 * sites in sugarcommerce/edd passed the object type and stopped, and each
 	 * one was an ArgumentCountError the moment its column drew a cell.
 	 *
 	 * @param string      $column_name    The name of the column.
